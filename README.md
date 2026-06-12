@@ -1,5 +1,5 @@
 # D2C-Morph
-D2C-Morph: Brain regional segmentation based on unsupervised registration network with similarity analysis
+[D2C-Morph: Brain regional segmentation based on unsupervised registration network with similarity analysis](https://doi.org/10.1016/j.compmedimag.2025.102589)
 
 
 # Citation
