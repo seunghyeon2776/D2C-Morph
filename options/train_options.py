@@ -19,10 +19,10 @@ class TrainOptions(BaseOptions):
         self.parser.add_argument('--niter', type=int, default=1, help='# of iter at starting learning rate')
         self.parser.add_argument('--niter_decay', type=int, default=200, help='# of iter to linearly decay learning rate to zero')
         self.parser.add_argument('--beta1', type=float, default=0.5, help='momentum term of adam')
-        self.parser.add_argument('--lr', type=float, default=0.0001, help='initial learning rate for adam')
+        self.parser.add_argument('--lr', type=float, default=0.001, help='initial learning rate for adam')
         self.parser.add_argument('--no_html', action='store_true', help='do not save intermediate training results to [opt.checkpoints_dir]/[opt.name]/web/')
         self.parser.add_argument('--lr_policy', type=str, default='step', help='learning rate policy: lambda|step|plateau')
-        self.parser.add_argument('--lr_decay_iters', type=int, default=200, help='multiply by a gamma every lr_decay_iters iterations')
+        self.parser.add_argument('--lr_decay_iters', type=int, default=50, help='multiply by a gamma every lr_decay_iters iterations')
         self.parser.add_argument('--num_classes', type=int, default=7, help='lpba40')
         self.parser.add_argument('--model_parallel', action='store_true')
 
