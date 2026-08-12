@@ -260,3 +260,39 @@ class contrastive_loss(nn.Module):
         loss = self.criterion(logits, labels)
 
         return 0.01 * loss / (2 * self.batch_size)
+
+
+
+class VoxelContrastiveLoss(nn.Module):
+    def __init__(self, temperature=0.1, use_cosine_similarity=True):
+        super(VoxelContrastiveLoss, self).__init__()
+        self.temperature = temperature
+        self.use_cosine_similarity = use_cosine_similarity
+
+    def forward(self, zis, zjs):
+
+        B, C, D, H, W = zis.shape
+        N = D * H * W 
+
+
+        z_i = zis.permute(0, 2, 3, 4, 1).reshape(-1, C)  # (B*N, C)
+        z_j = zjs.permute(0, 2, 3, 4, 1).reshape(-1, C)  # (B*N, C)
+
+        if self.use_cosine_similarity:
+            z_i = F.normalize(z_i, dim=-1)
+            z_j = F.normalize(z_j, dim=-1)
+
+        sim_pos = torch.sum(z_i * z_j, dim=-1, keepdim=True)
+
+
+        sim_matrix = torch.matmul(z_i, z_j.T) 
+
+        mask = torch.eye(B * N, device=zis.device, dtype=torch.bool)
+        sim_neg = sim_matrix[~mask].view(B * N, -1)
+
+
+        logits = torch.cat([sim_pos, sim_neg], dim=1) / self.temperature
+        labels = torch.zeros(B * N, dtype=torch.long, device=zis.device) 
+
+        loss = F.cross_entropy(logits, labels, reduction="mean")
+        return loss
